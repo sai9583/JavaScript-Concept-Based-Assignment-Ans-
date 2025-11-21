@@ -1,0 +1,404 @@
+
+//1.Variables:
+
+//Ex-1
+var city = "Chennai";
+console.log(city);
+//Output- Chennai
+//Explanation:var is function scoped.The variable can be redeclared and updated
+
+//Ex-2
+var age = 23;
+console.log(age);
+//Output- 23
+//Explanation:Another valid var variable. It is accessible anywhere inside the same function.
+
+//Ex-3
+var fruit = "apple";
+console.log(fruit);
+//Output- apple
+//Explanation:var can be used for values that may change or where hoisting is needed.
+
+//let
+//Ex-1
+let count = 1;
+console.log(count);
+//Output- 1
+//Explanation:let is block-scoped, meaning it only exists inside the { } block.
+
+//EX-2
+let price = 99.5;
+console.log(price);
+//Output- 99.5
+//Explanation:You can update let variables, but cannot redeclare them within the same block.
+
+//Ex-3
+let isActive = true;
+console.log(isActive);
+//Output- true
+//Valid boolean let variable.
+
+//Const
+
+//Ex-1
+const PI = 3.14;
+console.log(PI);
+//Output- 3.14
+//Explanation:const is used for values that *should never change*.
+
+//Ex-2
+const country = "India";
+console.log(country);
+//Output- India
+//Explanation:A constant string value.
+
+//Ex-3
+const maxUsers = 100;
+console.log(maxUsers);
+//Output- 100
+//Explanation:A constant number that cannot be reassigned.
+
+//Wrong Examples
+//Wrong Examples of `var`
+
+//Ex-1
+//Redeclaring inside same function can cause confusion
+var a = 10;
+var a = 20;
+//Explanation:This is technically allowed in JavaScript (because `var` allows redeclaration),but it is considered wrong practice because:
+//It can overwrite values accidentally
+//It makes debugging harder
+//Code becomes unpredictable
+
+//Ex-2
+//Using var inside loop leaks outside block
+for (var i = 0; i < 3; i++) {}
+console.log(i);
+//Explanation:`var` is not block scoped.
+//The variable `i` is still accessible outside the loop, which is often a mistake.
+
+//Wrong Examples of `let`
+
+//Ex-1
+// Redeclaring a let variable
+
+//let x = 10;
+//let x = 20;
+
+//Explanation:`let` cannot be redeclared in the same scope.
+//This causes an error:"Identifier 'x' has already been declared"
+
+//Ex-2  
+//Using let before declaration (Temporal Dead Zone)
+
+console.log(y); 
+let y = 5;
+//Explanation:Even though `let` is hoisted, it cannot be accessed before declaration.
+//This throws:
+//ReferenceError: Cannot access 'y' before initialization"
+
+//Wrong Examples of `const`
+//Ex-1
+//Reassigning a const variable
+const p = 10;
+p = 20;
+//Explanation:`const` variables **cannot be reassigned**.
+//This causes an error:
+//Assignment to constant variable
+
+//Ex-2
+//Declaring const without giving a value
+constz;
+//Explanation:`const` must be initialized at the time of declaration.You cannot leave it undefined.
+
+
+//2. Data Types:
+
+//Primitive Data Types:
+
+let str = "Hello"; 
+console.log(str);
+//Output-Hello
+//Explanation:This is a string data type.
+
+let num = 42;
+console.log(num);
+//Output- 42
+//Explanation:A number (integer or float) is a primitive type.
+
+let isTrue = false;
+console.log(isTrue);
+//Output- false
+//Explanation:Boolean value: true or false.
+
+let undef;
+console.log(undef);
+//Output- undefined
+//Explanation:Declared but not assigned → value is **undefined**.
+
+let nul = null;
+console.log(nul);
+//Output- null
+//Explanation:`null` represents an **empty or missing value**.
+
+
+let sym = Symbol("id");
+console.log(sym);
+//Output- Symbol(id)
+//Explanation:`Symbol` creates unique identifiers.
+
+let big = 9007199254740991n;
+console.log(big);
+//Output-007199254740991n
+//Explanation:Numbers with `n` at the end are **BigInt**, used for very large numbers.
+
+//Object & Array
+
+let person = { name: "Alice", age: 30 };
+console.log(person);
+//Output- { name: 'Alice', age: 30 }
+//Explanation:Object with key–value pairs.
+
+let colors = ["red", "green", "blue"];
+console.log(colors);
+//Output- [ 'red', 'green', 'blue' ]
+//Explanation:Array storing multiple values in order.
+
+//3.Operators:
+
+//Arithmetic Operator:
+let sum = 5 + 3;
+console.log(sum);
+//Output:8
+//Explanation:`+` adds two numbers (5 + 3 = 8).
+
+//Comparison Operator:
+let equal = (10 == "10");
+console.log(equal);
+//Output:
+true
+//Explanation:`==` compares values **without** checking data type.
+//So number 10 and string "10" are considered equal.
+
+//Logical Operator:
+let canVote = true && false;
+console.log(canVote);
+//Output:false
+//Explanation:`true && false` returns false because **AND requires both sides to be true**.
+
+//Assignment Operator:
+let a = 10;
+a += 5;
+console.log(a);
+//Output:15
+//Explanation:`a += 5` means `a = a + 5`.
+
+//4. Conditional Statements:
+//Check Student Grade (if / else if / else)
+
+
+let score = 85;
+
+if (score >= 90) {
+    console.log("A Grade");
+} else if (score >= 75) {
+    console.log("B Grade");
+} else if (score >= 50) {
+    console.log("C Grade");
+} else {
+    console.log("Fail");
+}
+
+//Output:B Grade
+
+//Explanation:85 is not ≥ 90 → skip
+//85 is ≥ 75 → so B Grade prints.
+
+//Switch Case Menu Example:
+
+let choice = 2;
+
+switch (choice) {
+    case 1: console.log("Start"); break;
+    case 2: console.log("Settings"); break;
+    case 3: console.log("Exit"); break;
+    default: console.log("Invalid Option");
+}
+//Output:Settings
+
+//Explanation:Case 2 matches the value of `choice`.
+
+//5. Loops:
+//Print 1–20 (for loop)
+
+for (let i = 1; i <= 20; i++) {
+    console.log(i);
+}
+
+//Output:Prints numbers 1 to 20.
+//Explanation:Starts at 1, ends at 20, increments by 1.
+
+//Print 1–20 (while loop)
+
+let w = 1;
+while (w <= 20) {
+    console.log(w);
+    w++;
+}
+//Output:1 to 20.
+
+//Explanation:Prints as long as condition stays true.
+
+//Print 1–20 (do-while loop)
+
+let d = 1;
+do {
+    console.log(d);
+    d++;
+} while (d <= 20);
+
+//Output:1 to 20.
+
+//Explanation:Runs at least once even if condition is false.
+
+//for..of (prints values)
+
+let arr = ["a", "b", "c"];
+
+for (let value of arr) {
+    console.log(value);
+}
+//Output:
+// a
+// b
+// c
+
+
+//Explanation:`for..of` iterates over **values.
+
+//for..in (prints indexes + values)
+
+for (let index in arr) {
+    console.log(index, arr[index]);
+}
+
+//Output:
+//0 a
+//1 b
+//2 c
+
+//Explanation:`for..in` iterates over **indexes** of array.
+
+//6. Functions:
+
+//Named Function
+
+function greet() {
+    console.log("Hello!");
+}
+greet();
+
+//Output:Hello!
+
+//Explanation:Normal function with a name (“greet”).
+
+//Anonymous Function
+
+let sayHi = function() {
+    console.log("Hi!");
+};
+sayHi();
+//Output:Hi!
+//Explanation:Function stored inside a variable (no name).
+
+//Arrow Function
+
+let add = (a, b) => a + b;
+console.log(add(3, 4));
+Output:7
+
+//Explanation:Arrow functions are shorter syntax.
+//Returns `a + b`.
+
+//Function with Default Parameters
+
+function multiply(a, b = 2) {
+    return a * b;
+}
+console.log(multiply(5));
+
+//Output:10
+
+//Explanation:`b` uses default value 2 because no second argument was passed.
+
+//7.Higher Order & Callback Functions:
+
+function calculate(a, b, callback) {
+    return callback(a, b);
+}
+
+function addFn(x, y) {
+    return x + y;
+}
+
+console.log(calculate(5, 3, addFn));
+//Output:8
+//Explanation:`calculate()` accepts another function (`addFn`) and executes it.
+
+//8. Spread & Rest Operator:
+
+//Spread (merge arrays)
+let arr1 = [1, 2];
+let arr2 = [3, 4];
+
+let merged = [...arr1, ...arr2];
+console.log(merged);
+//Output:[1, 2, 3, 4]
+//Explanation:`...` spreads elements out individually.
+
+//Rest (sum unlimited numbers)
+
+function sumAll(...numbers) {
+    return numbers.reduce((a, b) => a + b);
+}
+
+console.log(sumAll(1, 2, 3, 4, 5));
+//Output:15
+//Explanation:`...numbers` collects all values into one array.
+
+//9. Destructuring:
+//Object Destructuring
+
+let student = { name: "Ravi", age: 20 };
+let { name, age } = student;
+console.log(name, age);
+//Output:Ravi 20
+//Explanation:Extracts object values into variables.
+
+//Array Destructuring
+
+let nums = [10, 20, 30];
+let [first, second, third] = nums;
+console.log(first, second, third);
+//Output:10 20 30
+// Explanation:Assigns array elements to variables in order.
+
+//10. Generator Function:
+function* messageGenerator() {
+    yield "Message 1: Hello!";
+    yield "Message 2: Welcome!";
+    yield "Message 3: Goodbye!";
+}
+
+let gen = messageGenerator();
+
+console.log(gen.next().value);
+console.log(gen.next().value);
+console.log(gen.next().value);
+//Output:
+// Message 1: Hello!
+// Message 2: Welcome!
+// Message 3: Goodbye!
+
+//Explanation:`yield` pauses the function.
+// `gen.next().value` returns each message one by one.
